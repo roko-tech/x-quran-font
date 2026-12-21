@@ -47,5 +47,6 @@ Run in the browser and manager you use, logged in to x.com.
 | 2026-11-19 | 1.0.0 | Brave (Chromium 158), Violentmonkey, Windows 10, logged in | Detection and sizing correct on 4 posts; font `error` (CSP `font-src` blocked `data:`) |
 | 2026-11-19 | 1.0.1 | Same | Font `loaded`, 4 of 4 verse posts marked at 22.5px/42.75px; first verse fits 1 line versus 2 in Segoe UI |
 | 2026-11-19 | 1.0.2 | Same, reinstalled from the public raw URL | One instance running (1 style, 1 font face), font `loaded`, 5 of 5 verse posts marked at 22.5px/42.75px |
+| 2026-12-21 | 1.0.3 | Same browser after X's redesign; 1.0.2 installed (matching nothing), 1.0.3's selector, style and scan injected by hand | Font `loaded`; search for an Uthmani word: 6 of 6 verse posts marked at 22.5px/42.75px, display names with Uthmani marks not marked; the post opened on its own page marked; Home: 15 text blocks found (14 posts, 1 quoted post), none marked, no names |
 
-Not yet checked live: the Home timeline, "Show more" expansion, Tampermonkey, and browsers other than Brave.
+Not yet checked live: 1.0.3 running from Violentmonkey itself, a quoted post containing a verse, "Show more" expansion, Tampermonkey, and browsers other than Brave.

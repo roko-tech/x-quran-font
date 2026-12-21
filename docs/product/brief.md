@@ -45,7 +45,7 @@ Posts containing Quran text show in a proper Naskh font, larger and with taller 
 
 - X's logged-in CSP blocks fonts loaded from any URL, `data:` and `blob:` included ([ADR-0002](../architecture/decisions/0002-load-the-font-from-its-bytes.md)).
 - Brave Shields hides user-installed fonts on x.com.
-- X marks post text with `data-testid="tweetText"`. If X renames it, the script stops matching and X's normal styling returns.
+- The script finds post text by X's markup (a `[dir="auto"]` text block inside a post). If X changes it, the script stops matching and X's normal styling returns.
 
 ## Primary journey and acceptance
 

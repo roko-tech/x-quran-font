@@ -2,6 +2,13 @@
 
 All notable changes are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match the userscript's `@version`.
 
+## [1.0.3] - 2026-12-21
+
+### Fixed
+
+- Works again after X's redesign, which removed the `data-testid="tweetText"` marker the script looked for. Post text is now found by X's new markup, in timelines, quoted posts and the post opened on its own page.
+- Text size is `1.5em` instead of `1.5rem`: X's root font size is now 16px while post text stays 15px, so `rem` would have made verses 24px instead of 22.5px.
+
 ## [1.0.2] - 2026-11-19
 
 ### Added

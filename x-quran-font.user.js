@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         X Quran Font
 // @namespace    https://github.com/roko-tech
-// @version      1.0.2
+// @version      1.0.3
 // @description  Shows posts with Quran verses on X in a Naskh font, larger and with taller lines, so the diacritics are readable.
 // @author       roko-tech
 // @license      MIT
@@ -25,8 +25,13 @@
     const fontBytes = Uint8Array.from(atob(fontDataUrl.slice(fontDataUrl.indexOf(',') + 1)), (c) => c.charCodeAt(0));
     document.fonts.add(new FontFace('X Quran Font', fontBytes, { display: 'swap' }));
 
-    const FONT_SIZE = '1.5rem'; // X's normal post text is 1rem (15px by default)
+    // Post text inherits X's text size (15px by default); the root is 16px, so rem would not follow it.
+    const FONT_SIZE = '1.5em';
     const LINE_HEIGHT = '1.9';
+
+    // Post text is a [dir="auto"] block inside a post. X gives it a lang attribute, and in timelines
+    // it holds a span whose id ends in "-text", which also catches the posts X leaves without lang.
+    const POST_TEXT_SELECTOR = ':is([role="article"], article) [dir="auto"]:is([lang], :has(> [id$="-text"]))';
 
     // Uthmani script: alef wasla and the Quranic annotation marks. Ordinary Arabic posts never use them.
     const QURAN_MARKS = /[\u0671\u06D6-\u06ED\u08F0-\u08F2]/;
@@ -42,7 +47,7 @@
 
     const style = document.createElement('style');
     style.textContent = `
-        [data-testid="tweetText"][data-quran-font] {
+        [data-quran-font] {
             font-family: "X Quran Font", TwitterChirp, "Segoe UI", sans-serif !important;
             font-size: ${FONT_SIZE} !important;
             line-height: ${LINE_HEIGHT} !important;
@@ -53,7 +58,7 @@
     let queued = false;
     function scan() {
         queued = false;
-        for (const el of document.querySelectorAll('[data-testid="tweetText"]')) {
+        for (const el of document.querySelectorAll(POST_TEXT_SELECTOR)) {
             el.toggleAttribute('data-quran-font', isQuran(el.textContent));
         }
     }
