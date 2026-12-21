@@ -2,6 +2,12 @@
 
 All notable changes are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match the userscript's `@version`.
 
+## [1.0.4] - 2026-12-21
+
+### Changed
+
+- Moved to [roko-tech/x-userscripts](https://github.com/roko-tech/x-userscripts), with the other X scripts. Installed copies now check that repository for updates. No change in behavior.
+
 ## [1.0.3] - 2026-12-21
 
 ### Fixed

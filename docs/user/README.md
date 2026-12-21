@@ -3,7 +3,7 @@
 ## Install
 
 1. Install [Violentmonkey](https://violentmonkey.github.io/) (or Tampermonkey) in Brave or Chrome.
-2. Open the [raw script](https://raw.githubusercontent.com/roko-tech/x-quran-font/main/x-quran-font.user.js) and click **Install**. The manager downloads the font once, about 80 KB, from jsDelivr.
+2. Open the [raw script](https://raw.githubusercontent.com/roko-tech/x-userscripts/main/x-quran-font/x-quran-font.user.js) and click **Install**. The manager downloads the font once, about 80 KB, from jsDelivr.
 3. Reload x.com. Posts with Quran verses now appear larger, in Scheherazade New.
 
 Updates: the manager checks the same raw URL and installs any version with a higher `@version`. If you installed before v1.0.2, reinstall once from the link above to pick up the update URL.

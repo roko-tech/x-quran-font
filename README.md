@@ -1,5 +1,7 @@
 # X Quran Font
 
+> **Moved.** X Quran Font now lives in [roko-tech/x-userscripts](https://github.com/roko-tech/x-userscripts/tree/main/x-quran-font), with the other X scripts. Installed copies switch over at their next update check, to version 1.0.4. This repository is no longer updated.
+
 A userscript that makes Quran verses on X (Twitter) readable. Posts containing Quran text are shown in a Naskh font (Scheherazade New), 1.5× larger and with taller lines, so the diacritics no longer collide. Other posts are left untouched.
 
 ![Same verses in X's default font and in the fonts that were considered](docs/user/font-comparison.jpg)
@@ -14,7 +16,7 @@ A userscript that makes Quran verses on X (Twitter) readable. Posts containing Q
 
 Requires Violentmonkey (or Tampermonkey) in a Chromium browser.
 
-1. Open **[x-quran-font.user.js (raw)](https://raw.githubusercontent.com/roko-tech/x-quran-font/main/x-quran-font.user.js)**.
+1. Open **[x-quran-font.user.js (raw)](https://raw.githubusercontent.com/roko-tech/x-userscripts/main/x-quran-font/x-quran-font.user.js)**.
 2. Click **Install** on the userscript manager's page.
 3. Reload x.com.
 
