@@ -21,8 +21,8 @@ flowchart LR
 ## Flow
 
 1. **Font.** `GM_getResourceURL('quranFont', false)` returns the font the manager cached at install, as a `data:` URL. The script decodes it to bytes and adds `new FontFace('X Quran Font', bytes)` to `document.fonts`. No URL is fetched, so X's CSP does not apply. See [ADR-0002](decisions/0002-load-the-font-from-its-bytes.md).
-2. **Style.** One `<style>` rule targets `[data-testid="tweetText"][data-quran-font]` and sets the font, `1.5rem` size and `1.9` line height. Descendant spans inherit them.
-3. **Detection.** A `MutationObserver` on the whole document (child lists and text) queues at most one scan per animation frame. Each scan re-tests every post text and toggles `data-quran-font`. Re-testing on every scan keeps the mark right when X re-renders or swaps text.
+2. **Style.** One `<style>` rule targets `[data-quran-font]` and sets the font, `1.5em` size and `1.9` line height. Descendant spans inherit them. `em` follows the size the text inherits from the page (15px by default); X's root is 16px, so `rem` would not.
+3. **Detection.** A `MutationObserver` on the whole document (child lists and text) queues at most one scan per animation frame. Each scan re-tests every post text and toggles `data-quran-font`. Post text is a `[dir="auto"]` block inside a post (`[role="article"]` in timelines, a plain `article` for the post opened on its own page) that either has a `lang` attribute or holds the span whose id ends in `-text`. Quoted posts' text has `lang`; display names have neither. Re-testing on every scan keeps the mark right when X re-renders or swaps text.
 
 State lives in a `data-*` attribute because X rewrites `class` on re-render.
 
@@ -30,8 +30,8 @@ State lives in a `data-*` attribute because X rewrites `class` on re-render.
 
 | Contract | Owner | If it changes |
 | --- | --- | --- |
-| `data-testid="tweetText"` on post text | X | Nothing matches; X's normal look returns |
-| Root font size equals X's base text size | X | Size scales differently; adjust `FONT_SIZE` |
+| Post text is a `[dir="auto"]` block with `lang` or a child id ending in `-text`, inside `[role="article"]` or `article` (X's redesign, December 2026) | X | Nothing matches; X's normal look returns |
+| Post text inherits X's base text size | X | Size scales differently; adjust `FONT_SIZE` |
 | `GM_getResourceURL(name, false)` returns a `data:` URL | Violentmonkey and Tampermonkey | Font decoding fails; posts still enlarge |
 | Pinned Fontsource 5.3.0 file on jsDelivr | jsDelivr/npm (immutable versions) | Install fails to fetch the font |
 | `raw.githubusercontent.com/roko-tech/x-quran-font/main/x-quran-font.user.js` | This repository | Installed copies stop receiving updates |

@@ -26,6 +26,6 @@ For immediate relief, disable the script in Violentmonkey. X then renders normal
 
 | Symptom | Check |
 | --- | --- |
-| Verses look like before | Is the script enabled for x.com? Does `document.querySelector('[data-testid="tweetText"]')` still match? X may have renamed the attribute. |
+| Verses look like before | Is the script enabled for x.com? Does `document.querySelector(':is([role="article"], article) [dir="auto"]:is([lang], :has(> [id$="-text"]))')` still match post text? X may have changed its markup. |
 | Bigger but old font | Font status (see [testing.md](../testing.md)). If it is `error`, check the console for a `font-src` violation: X may have changed its CSP or how fonts are handled. |
 | Page feels slow | Profile x.com with the script disabled and then enabled; scans should be at most one per frame. |

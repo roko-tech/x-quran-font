@@ -29,7 +29,7 @@ Edit the script in Violentmonkey, then save:
 
 | Change | Where |
 | --- | --- |
-| Text size | `FONT_SIZE`, default `1.5rem` (X's own size is `1rem`) |
+| Text size | `FONT_SIZE`, default `1.5em` (1.5 times X's own text size) |
 | Line spacing | `LINE_HEIGHT`, default `1.9` |
 | Font | the `@resource quranFont` URL. Noto Naskh Arabic: `https://cdn.jsdelivr.net/npm/@fontsource/noto-naskh-arabic@5.3.0/files/noto-naskh-arabic-arabic-400-normal.woff2` |
 
@@ -50,6 +50,6 @@ The script reads post text only in your browser and sends nothing anywhere. The 
 ## Known limitations
 
 - Short verses typed in ordinary spelling with fewer than 20 harakat are not detected.
-- Translated posts, the post composer and direct messages are not restyled; only post text (`data-testid="tweetText"`) is.
+- Translated posts, the post composer and direct messages are not restyled; only post text, including quoted posts, is.
 - Verse numbers and Latin text use X's normal font, because the bundled font covers Arabic only.
 - Tested in Brave with Violentmonkey on Windows. Other browsers and managers have not been tested.

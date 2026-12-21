@@ -13,6 +13,8 @@ const SOURCE = readFileSync(path.join(__dirname, '..', 'x-quran-font.user.js'), 
 const FONT_BYTES = Buffer.from('stand-in woff2 bytes');
 const FONT_DATA_URL = `data:font/woff2;base64,${FONT_BYTES.toString('base64')}`;
 const MARK = 'data-quran-font';
+// X's redesigned site (December 2026): see docs/architecture/overview.md for where post text sits.
+const POST_TEXT_SELECTOR = ':is([role="article"], article) [dir="auto"]:is([lang], :has(> [id$="-text"]))';
 
 const TEXT = {
     uthmani: 'ٱلَّذِي جَعَلَ لَكُم مِّنَ ٱلشَّجَرِ ٱلۡأَخۡضَرِ نَارٗا فَإِذَآ أَنتُم مِّنۡهُ تُوقِدُونَ (80)',
@@ -65,7 +67,7 @@ function loadScript() {
             createElement: () => ({ textContent: '' }),
             fonts: { add: (face) => fonts.push(face) },
             querySelectorAll: (selector) => {
-                assert.equal(selector, '[data-testid="tweetText"]');
+                assert.equal(selector, POST_TEXT_SELECTOR);
                 return posts;
             },
         },
@@ -109,8 +111,10 @@ test('loads the bundled font from its bytes, not from a URL', () => {
 
 test('styles only marked post text, in the bundled font', () => {
     const [style] = loadScript().styles;
-    assert.match(style.textContent, /\[data-testid="tweetText"\]\[data-quran-font\]\s*\{/);
+    assert.match(style.textContent, /^\s*\[data-quran-font\]\s*\{/);
     assert.match(style.textContent, /font-family: "X Quran Font"/);
+    // em follows X's post text size; X's root is 16px while its text is 15px, so rem would not.
+    assert.match(style.textContent, /font-size: 1\.5em !important/);
 });
 
 test('marks Quran posts and leaves other posts alone', () => {
